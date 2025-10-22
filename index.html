@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Core Multi-Task Timer</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .clock-container { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; }
+        .task-input-group { margin-bottom: 10px; display: flex; gap: 10px; align-items: center; }
+        .time-display { font-size: 2em; font-weight: bold; }
+        .mega-display { font-size: 4em; color: blue; }
+        .task-display { color: green; }
+        button { padding: 8px 15px; cursor: pointer; }
+        input[type="text"] { padding: 5px; }
+        .input-and-control { display: flex; gap: 10px; align-items: center; }
+    </style>
+</head>
+<body>
+    <h1>Multi-Task Timer (Core Functionality)</h1>
+
+    <div class="controls">
+        <h2>Task Configuration</h2>
+        
+        <div class="task-input-group">
+            <label>Task 1 Time (HH:MM:SS):</label>
+            <div class="input-and-control">
+                <input type="text" id="task1Time" value="00:00:15"> 
+                <button id="task1Control" data-index="0">Start Task 1</button>
+            </div>
+        </div>
+
+        <div class="task-input-group">
+            <label>Task 2 Time (HH:MM:SS):</label>
+            <div class="input-and-control">
+                <input type="text" id="task2Time" value="00:00:10">
+                <button id="task2Control" data-index="1">Start Task 2</button>
+            </div>
+        </div>
+
+        <div class="task-input-group">
+            <label>Task 3 Time (HH:MM:SS):</label>
+            <div class="input-and-control">
+                <input type="text" id="task3Time" value="00:00:05">
+                <button id="task3Control" data-index="2">Start Task 3</button>
+            </div>
+        </div>
+
+        <button id="resetButton" style="background-color: red; color: white;">Reset All</button>
+        <button id="updateTimesButton" style="background-color: #007bff; color: white;">Update Times</button>
+    </div>
+
+    <hr>
+
+    <div class="clock-container">
+        <h2>Total Day Time Remaining (Mega Clock)</h2>
+        <div class="time-display mega-display" id="megaTimeDisplay">00:00:00</div>
+    </div>
+
+    <div style="display: flex; gap: 20px;">
+        <div class="clock-container">
+            <h3>Task 1</h3>
+            <div class="time-display task-display" id="task1Display">00:00:00</div>
+        </div>
+        <div class="clock-container">
+            <h3>Task 2</h3>
+            <div class="time-display task-display" id="task2Display">00:00:00</div>
+        </div>
+        <div class="clock-container">
+            <h3>Task 3</h3>
+            <div class="time-display task-display" id="task3Display">00:00:00</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
